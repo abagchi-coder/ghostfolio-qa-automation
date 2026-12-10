@@ -2,6 +2,8 @@
 import { test, expect } from '@playwright/test';
 import { AccountPage } from '../pages/AccountPage';
 import { LoginPage } from '../pages/LoginPage';
+import { EditAccountPage } from '../pages/EditAccountPage';
+
 
 test.describe('Account Tests', () => {
 
@@ -108,5 +110,39 @@ test.describe('Account Tests', () => {
         await accountPage.clickEditButton();
 
     });
+
+test('TC_ACCOUNT_003 - should increase cash balance by 1000', async ({ page }) => {
+
+    await loginToGhostfolio(page);
+
+    const accountPage = new AccountPage(page);
+
+    await accountPage.clickAccountLink();
+
+    const accountRow = page
+        .getByRole('row')
+        .filter({ hasText: 'My Account' });
+
+    await expect(accountRow).toBeVisible({ timeout: 15000 });
+
+    await accountPage.clickMenuButton();
+    await accountPage.clickEditButton();
+
+    const editAccountPage = new EditAccountPage(page);
+
+    const currentBalance =
+        await editAccountPage.getCurrentCashBalance();
+
+    const updatedBalance = currentBalance + 1000;
+
+    console.log('Previous balance:', currentBalance);
+    console.log('Updated balance:', updatedBalance);
+
+    await editAccountPage.updateCashBalance(updatedBalance);
+
+    await expect(editAccountPage.saveButton).not.toBeVisible();
+
+});
+
 
 });
