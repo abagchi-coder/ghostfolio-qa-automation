@@ -11,7 +11,7 @@ export class AccountPage {
 
     constructor(page: Page) {
         this.page = page;
-        this.accountLink = page.getByRole('link', { name: 'Accounts' });
+        this.accountLink = page.getByRole('link', { name: 'Accounts', exact: true });
         this.menuButton = page.locator('button:has(ion-icon[name="ellipsis-horizontal"])');
        this.viewDetailsbutton = page.getByRole('menuitem', { name: 'View Details' });
        this.editButton = page.getByRole('menuitem', { name: 'Edit' });
