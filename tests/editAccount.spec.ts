@@ -1,4 +1,3 @@
-
 import { test, expect, Page } from '@playwright/test';
 import { AccountPage } from '../pages/AccountPage';
 import { LoginPage } from '../pages/LoginPage';
@@ -16,7 +15,7 @@ test.describe('Account Tests', () => {
             throw new Error('GHOSTFOLIO_TOKEN is not defined');
         }
 
-        await page.goto('/en/start');
+        await loginPage.openStartPage();
         await loginPage.clickLoginLink();
         await loginPage.enterSecurityToken(validToken);
 

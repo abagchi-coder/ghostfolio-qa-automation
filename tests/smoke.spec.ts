@@ -12,7 +12,7 @@ async function loginToGhostfolio(page: any): Promise<void> {
 
     const loginPage = new LoginPage(page);
 
-    await page.goto('/en/start');
+    await loginPage.openStartPage();
     await loginPage.clickLoginLink();
     await loginPage.login(token);
 

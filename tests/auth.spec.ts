@@ -5,7 +5,7 @@ import {LoginPage} from '../pages/LoginPage';
 test.describe('Login Tests', () => {
     test('TC01-should login with valid security token', async ({ page }) => {
         const loginPage = new LoginPage(page);
-        await loginPage.page.goto('en/start');
+        await loginPage.openStartPage();
         await loginPage.clickLoginLink();
         
         const validToken = process.env.GHOSTFOLIO_TOKEN;
@@ -21,7 +21,7 @@ test.describe('Login Tests', () => {
     test('TC_AUTH_002 - should reject invalid security token', async ({ page }) => {
     const loginPage = new LoginPage(page);
 
-    await page.goto('/en/start');
+    await loginPage.openStartPage();
     await loginPage.clickLoginLink();
 
     await loginPage.login('INVALID_TOKEN_12345');
@@ -29,6 +29,3 @@ test.describe('Login Tests', () => {
 
     });
 });
-
-
-
