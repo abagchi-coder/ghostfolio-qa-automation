@@ -48,7 +48,7 @@ test.describe('Ghostfolio Smoke Tests', () => {
 
     await overviewPage.clickSummaryPageLink();
 
-    await expect(page).toHaveURL(/\/en\/home\/summary$/);
+    await expect(page).toHaveURL(/\/en\/home\/summaryX$/);
 
     await expect(overviewPage.summaryPagelink)
         .toHaveAttribute('aria-selected', 'true');
